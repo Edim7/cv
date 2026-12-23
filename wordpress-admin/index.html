@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edim Bogdanić WordPress administrator</title>
+<meta name="claude:search" content="Interaktivni životopis WordPress administratora s iskustvom u održavanju, brzini i SEO-u. Projekti se prikazuju kroz parallax efekte na skrolu, sa snimkama zaslona u okvirima preglednika, brojkama i tehnologijama. Tamna tema u bojama polarne svjetlosti, kao osobna portfolio stranica ili online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070b14;--bg2:#0c1322;--ink:#e8eef6;--mute:#9aa8bb;--line:#1d2a40;--cyan:#22d3ee;--green:#34d399;--violet:#8b7bff;--card:#0f1828}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.2vw,48px);font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 14px}
+.lead{color:var(--mute);font-size:17px;max-width:62ch}
+
+/* progress + nav */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));z-index:30}
+nav{position:sticky;top:0;z-index:20;background:rgba(7,11,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);max-width:none}
+nav b{font-weight:800;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:16px;overflow-x:auto}
+nav .links a{color:var(--mute);white-space:nowrap;font-size:15px;padding:8px 0}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:min(88vh,860px);display:grid;align-items:center}
+.sky{position:absolute;inset:-20% -10%;pointer-events:none;will-change:transform}
+.sky i{position:absolute;border-radius:50%;opacity:.55}
+.sky .a{width:60vw;height:40vw;left:-8vw;top:6%;background:radial-gradient(closest-side,rgba(52,211,153,.55),transparent)}
+.sky .b{width:55vw;height:38vw;right:-6vw;top:0;background:radial-gradient(closest-side,rgba(34,211,238,.45),transparent)}
+.sky .c{width:45vw;height:30vw;left:30vw;top:45%;background:radial-gradient(closest-side,rgba(139,123,255,.35),transparent)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 22%,#fff8,transparent),radial-gradient(1px 1px at 70% 14%,#fff7,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fff6,transparent),radial-gradient(1px 1px at 40% 70%,#fff6,transparent),radial-gradient(1px 1px at 22% 85%,#fff5,transparent),radial-gradient(1px 1px at 58% 38%,#fff7,transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;width:100%}
+.tag{display:inline-block;border:1px solid #22d3ee55;background:#22d3ee14;color:var(--cyan);padding:6px 14px;border-radius:999px;font-size:14px;margin-bottom:18px}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;letter-spacing:-.03em}
+.hero .role{font-size:clamp(20px,2.4vw,26px);font-weight:600;margin:12px 0 16px;color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(16px,3vw,40px);margin:26px 0}
+.stats div{display:grid}
+.stats b{font-size:clamp(32px,4vw,44px);font-weight:800;background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.stats span{color:var(--mute);font-size:14px;margin-top:6px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:12px;font-weight:600;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.btn.main{background:linear-gradient(90deg,var(--cyan),var(--green));color:#04121a;border:0}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+
+/* screenshot stack in hero */
+.stack3{position:relative;aspect-ratio:1/1;max-height:560px;perspective:1400px}
+.stack3 .win{position:absolute;width:78%;will-change:transform}
+.stack3 .w1{left:0;top:4%;z-index:1}
+.stack3 .w2{right:0;top:28%;z-index:3}
+.stack3 .w3{left:10%;top:56%;z-index:2}
+
+/* browser frame */
+.win{background:#0b1220;border:1px solid #2a3a55;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px #000c,0 0 0 1px #ffffff08}
+.win .top{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#121c2e;border-bottom:1px solid #22314a}
+.win .top i{width:9px;height:9px;border-radius:50%;background:#3a4a64}
+.win .top i:nth-child(1){background:#ff6b6b}.win .top i:nth-child(2){background:#ffc857}.win .top i:nth-child(3){background:#34d399}
+.win .top span{margin-left:8px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#0b1220;border-radius:6px;padding:2px 10px;flex:1}
+.win img{width:100%;aspect-ratio:1440/813;object-fit:cover;object-position:top}
+
+/* fit section */
+.fit{background:var(--bg2);border-block:1px solid var(--line)}
+.rows{display:grid;gap:10px;margin-top:28px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:center;padding:16px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.row .ask{font-weight:600}
+.row .ask small{display:block;color:var(--mute);font-weight:400;font-size:13px;margin-top:2px}
+.row .got{color:var(--mute)}
+.row .got b{color:var(--green);font-weight:600}
+
+/* projects */
+.proj{position:relative;overflow:hidden}
+.proj .ghost{position:absolute;inset:-15% -5%;background-size:cover;background-position:top center;opacity:.10;will-change:transform;pointer-events:none}
+.proj .ghost::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),transparent 30%,transparent 70%,var(--bg))}
+.proj .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.proj.flip .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.proj.flip .shot{order:2}
+.shot{perspective:1400px}
+.shot .win{will-change:transform;transform-origin:center}
+.shot .float{position:relative}
+.chip-float{position:absolute;padding:10px 14px;border-radius:12px;background:#0f1828ee;border:1px solid #2a3a55;box-shadow:0 16px 30px -12px #000b;font-size:14px;will-change:transform}
+.chip-float b{display:block;font-size:22px;color:var(--green);line-height:1.1}
+.cf1{right:-4%;top:-8%}.cf2{left:-4%;bottom:-10%}
+.kind{color:var(--cyan);font-size:14px;font-weight:600;margin-bottom:10px}
+.proj h3{font-size:clamp(26px,3.2vw,38px);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.proj ul{margin:0 0 18px;padding-left:18px;color:var(--mute)}
+.proj li{margin-bottom:6px}
+.proj li::marker{color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid #2a3a55;color:var(--ink);background:#121c2e}
+
+/* clients */
+.clients{background:var(--bg2);border-block:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:28px}
+.cgrid div{padding:20px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.cgrid b{display:block;font-size:18px;margin-bottom:4px}
+.cgrid small{display:block;color:var(--cyan);font-size:13px;margin-bottom:8px}
+.cgrid em{display:block;font-style:normal;font-weight:600;margin-bottom:6px}
+.cgrid p{color:var(--mute);margin:0;font-size:15px}
+
+/* timeline */
+.tl{position:relative;margin-top:28px;display:grid;gap:22px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cyan),var(--green),transparent)}
+.tl div{position:relative}
+.tl div::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan)}
+.tl time{color:var(--cyan);font-size:14px;font-weight:600}
+.tl b{display:block;font-size:19px;margin:2px 0 4px}
+.tl p{color:var(--mute);margin:0}
+
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:28px}
+.sk div{padding:20px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,#0f1828,#0b1220)}
+.sk b{display:block;margin-bottom:10px}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:28px;counter-reset:st}
+.steps div{position:relative;padding:22px 20px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.steps b{display:block;font-size:18px;margin-bottom:6px;color:var(--ink)}
+.steps small{display:inline-block;color:#04121a;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:999px;padding:2px 10px;font-weight:600;font-size:13px;margin-bottom:12px}
+.steps p{color:var(--mute);margin:0;font-size:15px}
+footer{text-align:center;border-top:1px solid var(--line)}
+footer h2{margin-bottom:16px}
+footer .cta{justify-content:center;margin-top:22px}
+footer small{display:block;color:var(--mute);margin-top:28px;font-size:13px}
+
+@media(max-width:860px){
+  .hero .wrap,.proj .wrap,.proj.flip .wrap{grid-template-columns:minmax(0,1fr)}
+  .proj.flip .shot{order:0}
+  .stack3{max-width:520px;width:100%;margin-inline:auto}
+  .row{grid-template-columns:minmax(0,1fr);gap:6px}
+  .cf1{right:2%}.cf2{left:2%}
+  nav .links{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .win,.sky,.ghost,.chip-float{transform:none!important}
+}
+@media print{
+  nav,#bar,.sky,.stars,.ghost{display:none}
+  body{background:#fff;color:#111}
+  .band{padding-block:18px}
+  .win,.chip-float,.row,.cgrid div,.sk div{box-shadow:none;transform:none!important}
+  .proj,.hero{min-height:0;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><div class="wrap">
+  <b>Edim Bogdanić</b>
+  <div class="links">
+    <a href="#za-vas">Što donosim</a>
+    <a href="#odrzavanje">Održavanje</a>
+    <a href="#projekti">Projekti</a>
+    <a href="#iskustvo">Iskustvo</a>
+    <a href="#vjestine">Vještine</a>
+  </div>
+  <a class="btn main" href="mailto:edim@auroraborealis.dev">Kontakt</a>
+</div></nav>
+
+<header class="hero band">
+  <div class="sky" data-speed="0.35"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+  <div class="stars"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag">WordPress administrator · rad na daljinu</span>
+      <h1>Edim Bogdanić</h1>
+      <p class="role">WordPress administracija, održavanje i SEO</p>
+      <p class="lead">WordPress stranice vodim od hostinga i domene do brzine, sigurnosti i SEO-a. Godinama radim na daljinu na projektima za klijente iz SAD-a i Europe, a kad dodatak nije dovoljan, rješenje napišem u PHP-u ili JavaScriptu.</p>
+      <div class="stats">
+        <div><b>96–100</b><span>PageSpeed na be-institute.com</span></div>
+        <div><b>1 s → 0,2 s</b><span>odziv servera nakon optimizacije</span></div>
+        <div><b>SAD i EU</b><span>klijenti, rad na daljinu</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn main" href="mailto:edim@auroraborealis.dev">edim@auroraborealis.dev</a>
+        <a class="btn" href="https://www.linkedin.com/in/edimb/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="stack3" aria-hidden="true">
+      <div class="win w1" data-tilt="-1"><div class="top"><i></i><i></i><i></i><span>be-institute.com</span></div><img src="img/be-institute.webp" alt=""></div>
+      <div class="win w2" data-tilt="1"><div class="top"><i></i><i></i><i></i><span>seedentrepreneurship.org</span></div><img src="img/seed.webp" alt=""></div>
+      <div class="win w3" data-tilt="-0.6"><div class="top"><i></i><i></i><i></i><span>e-innovationecosystem.ba</span></div><img src="img/its4health.webp" alt=""></div>
+    </div>
+  </div>
+</header>
+
+<section class="fit band" id="za-vas">
+  <div class="wrap">
+    <h2>Što tražite, to već radim</h2>
+    <p class="lead">Oglas traži nekoga tko razumije kako web funkcionira, a ne samo unosi sadržaj. Ovako se moje iskustvo slaže sa svakom stavkom.</p>
+    <div class="rows" id="fitRows"></div>
+  </div>
+</section>
+
+<section class="band" id="odrzavanje">
+  <div class="wrap">
+    <h2>Kako bih vodio vašu stranicu</h2>
+    <p class="lead">Isti postupak koji koristim na be-institute.com, prilagođen turističkoj stranici s puno ponuda i fotografija.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<div id="projekti"></div>
+
+<section class="clients band" id="iskustvo">
+  <div class="wrap">
+    <h2>Iskustvo</h2>
+    <p class="lead">Firme i projekti na kojima sam radio, i što sam tamo radio.</p>
+    <div class="cgrid" id="clientGrid"></div>
+    <p class="lead" style="margin-top:22px">Manje WordPress i odredišne stranice: Pivot, Ekvilibrijum, Green Apartments and Villas, RPO Protection (u izradi).</p>
+  </div>
+</section>
+
+<section class="band fit" id="vjestine">
+  <div class="wrap">
+    <h2>Vještine</h2>
+    <div class="sk" id="skills"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <h2>Javite se</h2>
+    <p class="lead" style="margin-inline:auto">Dostupan za 20 sati tjedno.</p>
+    <div class="cta">
+      <a class="btn main" href="mailto:edim@auroraborealis.dev">edim@auroraborealis.dev</a>
+      <a class="btn" href="https://www.linkedin.com/in/edimb/">LinkedIn</a>
+    </div>
+    <small>Snimke zaslona napravljene 23. 12. 2026.</small>
+  </div>
+</footer>
+
+<script>
+{
+const fit=[
+ ["Administracija i održavanje WordPressa","Dodaci, a\u017euriranja, ispravci","<b>be-institute.com:</b> čišćenje dodataka, automatska ažuriranja, selidba sa PHP-a 7.4 na novi server."],
+ ["Odredišne stranice za kampanje","Marketing","<b>Green Apartments, Neum:</b> stranica za kampanju „Ponuda za penzionere” s terminima i rezervacijom preko Vibera."],
+ ["Brzina i performanse","Optimizacija","Predmemoriranje i manje slike: odziv servera s oko <b>1 s na 0,2 s</b>, PageSpeed <b>96–100</b>."],
+ ["Tehnički SEO","Tražilice","Alt tekstovi, opisne poveznice, preusmjeravanja starih adresa, višejezična struktura stranice."],
+ ["Hosting, domene, sigurnosne kopije","Infrastruktura","cPanel, DreamHost, Cloudways; tjedni backup baze i mjesečni backup datoteka; prijava s ograničenjem pokušaja i 2FA."],
+ ["PHP, JavaScript, API integracije","Dodatna prednost","Svakodnevno Laravel i JavaScript; integracije s javnim API-jima (TED, EU Funding &amp; Tenders)."]
+];
+document.getElementById('fitRows').innerHTML=fit.map(f=>`<div class="row"><div class="ask">${f[0]}<small>${f[1]}</small></div><div class="got">${f[2]}</div></div>`).join('');
+
+const projects=[
+ {id:"be",img:"be-institute",url:"be-institute.com",kind:"WordPress · Oxygen 6 · Polylang",title:"be-institute.com",
+  pts:["Nova izrada dvojezične stranice škole poslovnog engleskog, puštena u rad u prosincu 2026.","Selidba sa stare instalacije na PHP-u 7.4 na novi hosting, s preusmjeravanjima starih adresa i prijenosom blog članaka.","Uklonjeni neaktivni i nelicencirani dodaci, uvedena automatska ažuriranja, ograničenje pokušaja prijave i dvofaktorska prijava.","Kontakt obrasci (Fluent Forms, SMTP), privatni PDF dokumenti, redovne sigurnosne kopije."],
+  chips:["WordPress","Oxygen 6","Polylang","Fluent Forms","WP Super Cache","DreamHost"],
+  f1:["96–100","PageSpeed"],f2:["1 s → 0,2 s","odziv servera"]},
+ {id:"seed",img:"seed",url:"seedentrepreneurship.org",kind:"WordPress · Site Kit by Google",title:"SEED, Southeast Europe Entrepreneurship & Development",
+  pts:["Stranica organizacije iz Beograda koja vodi regionalne radionice poduzetništva za mlade iz Srbije, BiH i Crne Gore.","Misija, radionice, prijave i kontakt na jednoj stranici, s galerijom fotografija i videom s radionica.","Google Site Kit za praćenje posjeta i Search Console.","U podnožju stoji „Made by Aurora Borealis Dev”."],
+  chips:["WordPress","Site Kit by Google","Galerija","Obrazac za kontakt"],
+  f1:["3 zemlje","sudionici radionica"],f2:["Site Kit","Analytics i Search Console"]},
+ {id:"its",img:"its4health",url:"e-innovationecosystem.ba",kind:"WordPress · Tutor LMS",title:"its4Health, platforma za zdravstvene radnike",
+  pts:["Platforma s online tečajevima za zdravstvene radnike, financirana od EU i njemačke razvojne suradnje (GIZ).","Izrađena u WordPressu s Oxygenom, tečajevi kroz Tutor LMS.","Administracija i održavanje preko cPanela."],
+  chips:["WordPress","Oxygen","Tutor LMS","cPanel"],
+  f1:["LMS","online tečajevi"],f2:["EU + GIZ","projekt"]}
+];
+const slot=document.getElementById('projekti');
+slot.outerHTML=projects.map((p,i)=>`<section class="proj band${i%2?' flip':''}" id="p-${p.id}">
+ <div class="ghost" data-speed="0.25" style="background-image:url(img/${p.img}.webp)"></div>
+ <div class="wrap">
+  <div class="shot"><div class="float">
+   <div class="win" data-tilt="${i%2?1:-1}"><div class="top"><i></i><i></i><i></i><span>${p.url}</span></div><img src="img/${p.img}.webp" alt="Naslovnica ${p.title}" loading="lazy"></div>
+   <div class="chip-float cf1" data-speed="-0.12"><b>${p.f1[0]}</b>${p.f1[1]}</div>
+   <div class="chip-float cf2" data-speed="0.12"><b>${p.f2[0]}</b>${p.f2[1]}</div>
+  </div></div>
+  <div><div class="kind">${p.kind}</div><h3>${p.title}</h3><ul>${p.pts.map(t=>`<li>${t}</li>`).join('')}</ul><div class="chips">${p.chips.map(c=>`<span>${c}</span>`).join('')}</div></div>
+ </div></section>`).join('');
+
+const clients=[
+ ["BE Institute","be-institute.com","WordPress administrator i developer","Nova izrada u Oxygenu, selidba s PHP-a 7.4, sigurnost, sigurnosne kopije, brzina i tehnički SEO; stranicu i dalje održavam."],
+ ["its4Health","EU i GIZ projekt, e-innovationecosystem.ba","WordPress i LMS administracija","Platforma s online tečajevima za zdravstvene radnike: Oxygen, Tutor LMS, administracija preko cPanela."],
+ ["SEED","seedentrepreneurship.org","Izrada WordPress stranice","Stranica organizacije za radionice poduzetništva, s galerijom, prijavama i Google Site Kitom."],
+ ["Mango & Lola","SAD, SaaS za planiranje vjenčanja","Product ownership i Laravel razvoj","Uređivač ponuda s PDF izvozom, nove funkcionalnosti u Laravelu i Inertiji, backlog u Azure DevOpsu."],
+ ["A&E Networks","SAD, medijska kuća","QA automatizacija","Automatizirano testiranje weba i mobilnih aplikacija (WebdriverIO, Appium)."],
+ ["Sustav za projekte i plaće","ERP za industrijske operacije","Laravel razvoj","Praćenje resursa na terenu, obračun plaća i profitabilnost projekata."],
+ ["Vježbe iz baza podataka i SQL-a","Studenti ekonomije","Asistent na vježbama","Relacijske baze podataka i SQL upiti od osnova."],
+ ["Vlastiti projekti","Laravel, PostgreSQL","Tender tracker i Language Buddy","Prikupljanje javnih nabava i EU poziva preko API-ja (TED, EU Funding & Tenders); aplikacija za vježbe iz engleskog."]
+];
+const esc=t=>t.replace(/&/g,'&amp;');
+document.getElementById('clientGrid').innerHTML=clients.map(c=>`<div><b>${esc(c[0])}</b><small>${esc(c[1])}</small><em>${esc(c[2])}</em><p>${esc(c[3])}</p></div>`).join('');
+
+const skills=[
+ ["WordPress","Elementor, Oxygen 6, Gutenberg, WooCommerce, Polylang, Fluent Forms, FluentSMTP, UpdraftPlus, Redirection, WP Super Cache, Tutor LMS, odredišne stranice, dodaci i teme"],
+ ["Front-end","HTML, CSS, Tailwind, JavaScript"],
+ ["Back-end","PHP, Laravel, Inertia, REST API i integracije, SQL (MySQL, PostgreSQL)"],
+ ["Hosting","SSH, FTP i SFTP, WP-CLI, cPanel, phpMyAdmin, DreamHost, Cloudways, domene i DNS, SSL, sigurnosne kopije, PHP nadogradnje"],
+ ["Brzina i SEO","PageSpeed i Core Web Vitals, predmemoriranje, optimizacija slika, tehnički SEO, preusmjeravanja"],
+ ["Alati","Git, GitHub, Azure DevOps, Jira"],
+ ["AI alati","Claude i Claude Code, ChatGPT, Gemini"]
+];
+document.getElementById('skills').innerHTML=skills.map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('');
+
+const steps=[
+ ["Tjedno","Ažuriranja i backup","Ažuriranje jezgre, dodataka i teme nakon backupa, uz provjeru da rezervacije i obrasci rade."],
+ ["Tjedno","Sigurnost","Pregled korisnika, pokušaja prijave i dodataka; nekorišteni dodaci se uklanjaju."],
+ ["Po potrebi","Ponude i sadržaj","Unos tura, cijena i fotografija, s komprimiranim slikama i urednim adresama."],
+ ["Mjesečno","Brzina i SEO","PageSpeed i Core Web Vitals, predmemoriranje, neispravne poveznice i Search Console."],
+ ["Za kampanje","Odredišne stranice","Brza izrada stranice s jednim ciljem, praćenjem i obrascem za upit."]
+];
+document.getElementById('steps').innerHTML=steps.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b><p>${x[2]}</p></div>`).join('');
+
+/* parallax */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar=document.getElementById('bar');
+let ticking=false;
+const run=()=>{
+  ticking=false;
+  const vh=innerHeight,doc=document.documentElement;
+  bar.style.width=(scrollY/Math.max(1,doc.scrollHeight-vh)*100)+'%';
+  if(still) return;
+  document.querySelectorAll('[data-speed]').forEach(el=>{
+    const host=el.parentElement.getBoundingClientRect();
+    const d=(host.top+host.height/2)-vh/2;
+    el.style.transform=`translate3d(0,${(-d*parseFloat(el.dataset.speed)).toFixed(1)}px,0)`;
+  });
+  document.querySelectorAll('[data-tilt]').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    const t=Math.max(-1,Math.min(1,((r.top+r.height/2)-vh/2)/vh));
+    const s=parseFloat(el.dataset.tilt);
+    el.style.transform=`rotateY(${(t*10*s).toFixed(2)}deg) rotateX(${(t*6).toFixed(2)}deg) translate3d(0,${(t*40*Math.abs(s)).toFixed(1)}px,0)`;
+  });
+};
+const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(run)}};
+addEventListener('scroll',req,{passive:true});
+addEventListener('resize',req);
+run();
+}
+</script>
+</body>
+</html>
