@@ -138,7 +138,9 @@ footer small{display:block;color:var(--mute);margin-top:28px;font-size:13px}
   .proj.flip .shot{order:0}
   .stack3{max-width:520px;width:100%;margin-inline:auto}
   .row{grid-template-columns:minmax(0,1fr);gap:6px}
-  .cf1{right:2%}.cf2{left:2%}
+  .cf1{top:8px;right:8px}.cf2{bottom:8px;left:8px}
+  .chip-float{transform:none!important;padding:6px 10px;font-size:12px}
+  .chip-float b{font-size:16px}
   nav .links{display:none}
 }
 @media(prefers-reduced-motion:reduce){
@@ -272,8 +274,8 @@ slot.outerHTML=projects.map((p,i)=>`<section class="proj band${i%2?' flip':''}" 
  <div class="wrap">
   <div class="shot"><div class="float">
    <div class="win" data-tilt="${i%2?1:-1}"><div class="top"><i></i><i></i><i></i><span>${p.url}</span></div><img src="img/${p.img}.webp" alt="Naslovnica ${p.title}" loading="lazy"></div>
-   <div class="chip-float cf1" data-speed="-0.12"><b>${p.f1[0]}</b>${p.f1[1]}</div>
-   <div class="chip-float cf2" data-speed="0.12"><b>${p.f2[0]}</b>${p.f2[1]}</div>
+   <div class="chip-float cf1" data-speed="-0.04"><b>${p.f1[0]}</b>${p.f1[1]}</div>
+   <div class="chip-float cf2" data-speed="0.04"><b>${p.f2[0]}</b>${p.f2[1]}</div>
   </div></div>
   <div><div class="kind">${p.kind}</div><h3>${p.title}</h3><ul>${p.pts.map(t=>`<li>${t}</li>`).join('')}</ul><div class="chips">${p.chips.map(c=>`<span>${c}</span>`).join('')}</div></div>
  </div></section>`).join('');
